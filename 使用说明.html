@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 文件对话系统 - 使用说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --tech-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:hover {
+            box-shadow: var(--hover-shadow);
+            transform: translateY(-5px);
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary-gradient);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-card .icon {
+            width: 60px;
+            height: 60px;
+            background: var(--tech-gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Steps */
+        .steps {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            bottom: 10px;
+            width: 3px;
+            background: var(--primary-gradient);
+            border-radius: 3px;
+        }
+
+        .step {
+            position: relative;
+            margin-bottom: 35px;
+            padding-left: 30px;
+        }
+
+        .step::before {
+            content: attr(data-step);
+            position: absolute;
+            left: -45px;
+            top: 0;
+            width: 35px;
+            height: 35px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1a202c;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: 'CODE';
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.3);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .code-block code {
+            color: #e2e8f0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .code-block .comment {
+            color: #718096;
+        }
+
+        .code-block .keyword {
+            color: #f093fb;
+        }
+
+        .code-block .string {
+            color: #4facfe;
+        }
+
+        /* Config Table */
+        .config-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #f8f9ff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .config-table th,
+        .config-table td {
+            padding: 18px 25px;
+            text-align: left;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .config-table th {
+            background: var(--primary-gradient);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .config-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .config-table tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .config-table td:first-child {
+            font-family: 'Consolas', monospace;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Q&A */
+        .qa-item {
+            background: #f8f9ff;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .qa-item .question {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qa-item .question::before {
+            content: 'Q';
+            width: 28px;
+            height: 28px;
+            background: var(--primary-gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .qa-item .answer {
+            color: var(--text-secondary);
+            padding-left: 38px;
+        }
+
+        .qa-item .answer::before {
+            content: 'A';
+            display: inline-block;
+            color: #667eea;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        /* Example Box */
+        .example-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 25px 0;
+            border: 2px dashed #f5576c;
+        }
+
+        .example-box .label {
+            display: inline-block;
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .example-box code {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: block;
+            font-family: 'Consolas', monospace;
+            color: var(--text-primary);
+            font-size: 1rem;
+            border: 1px solid rgba(245, 87, 108, 0.2);
+        }
+
+        /* Link */
+        .link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .link:hover {
+            color: #764ba2;
+            border-bottom-color: #764ba2;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-secondary);
+        }
+
+        .footer .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+        .section:nth-child(6) { animation-delay: 0.5s; }
+        .section:nth-child(7) { animation-delay: 0.6s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 30px 20px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                padding-left: 30px;
+            }
+
+            .config-table {
+                font-size: 0.9rem;
+            }
+
+            .config-table th,
+            .config-table td {
+                padding: 12px 15px;
+            }
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--primary-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <h1>AI 文件对话系统</h1>
+            <p class="subtitle">展映 File-Chat | 智能长文档问答解决方案</p>
+        </div>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- 功能简介 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">✨</span>
+                功能简介
+            </h2>
+            <p>基于长文本智能问答的 AI 对话工具，支持超大规模文档处理与智能检索。</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">📁</div>
+                    <h3>超大文件支持</h3>
+                    <p>支持 30M Token 单文件处理，理论无上限</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🧠</div>
+                    <h3>智能语义分片</h3>
+                    <p>自动按语义拆分并建立索引，节约成本</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📄</div>
+                    <h3>多格式支持</h3>
+                    <p>PDF、Word、Excel、PPT、TXT、Markdown 等</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔍</div>
+                    <h3>跨文件检索</h3>
+                    <p>支持 @全部/@all 跨文件检索所有文档</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 运行环境要求 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">⚙️</span>
+                运行环境要求
+            </h2>
+            <ul>
+                <li><strong>操作系统：</strong>Windows 7 / 10 / 11</li>
+                <li><strong>Python 环境：</strong>已安装 Python（用于 markitdown 文档转换）</li>
+                <li><strong>DeepSeek API Key：</strong><a href="https://platform.deepseek.com/" class="link" target="_blank">免费注册获取</a></li>
+            </ul>
+            <div class="example-box">
+                <span class="label">快速安装</span>
+                <code>pip install markitdown</code>
+            </div>
+            <p>或运行一键安装脚本：<span class="highlight">安装AI文件对话_install_AI-file-chat.bat</span></p>
+        </section>
+
+        <!-- 首次使用步骤 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">🚀</span>
+                首次使用步骤
+            </h2>
+            <div class="steps">
+                <div class="step" data-step="1">
+                    <h4>获取 DeepSeek API Key</h4>
+                    <p>访问 <a href="https://platform.deepseek.com/" class="link" target="_blank">https://platform.deepseek.com/</a></p>
+                    <p>注册账号 → 进入"API Keys"页面 → 创建新密钥</p>
+                </div>
+                <div class="step" data-step="2">
+                    <h4>配置 API Key</h4>
+                    <p>编辑 <span class="highlight">启动AI文件对话_Run_.bat</span> 文件，填入你的 Key：</p>
+                    <div class="code-block">
+                        <code><span class="keyword">set</span> <span class="string">DEEPSEEK_API_KEY</span>=sk-你的密钥</code>
+                    </div>
+                </div>
+                <div class="step" data-step="3">
+                    <h4>选择处理模型</h4>
+                    <p>可修改 MODEL 变量选择模型：</p>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li><code>deepseek-v4-flash</code> - 快速响应（推荐）</li>
+                        <li><code>deepseek-v4-pro</code> - 深度分析</li>
+                    </ul>
+                </div>
+                <div class="step" data-step="4">
+                    <h4>启动服务</h4>
+                    <p>双击运行 <span class="highlight">启动AI文件对话_Run_.bat</span></p>
+                    <p>浏览器会自动打开 <a href="http://localhost:8880" class="link" target="_blank">http://localhost:8880</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用方法 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">💡</span>
+                使用方法
+            </h2>
+            <p>在设置页面配置以下参数：</p>
+            <div class="config-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>配置项</th>
+                            <th>值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>模型服务商</td>
+                            <td>DeepSeek</td>
+                        </tr>
+                        <tr>
+                            <td>接口地址</td>
+                            <td>http://localhost:8880</td>
+                        </tr>
+                        <tr>
+                            <td>接口密钥</td>
+                            <td>你的 DeepSeek API Key</td>
+                        </tr>
+                        <tr>
+                            <td>模型</td>
+                            <td>deepseek-v4-flash 或 deepseek-v4-pro</td>
+                        </tr>
+                        <tr>
+                            <td>历史长度压缩阈值</td>
+                            <td>300000</td>
+                        </tr>
+                        <tr>
+                            <td>总结模型</td>
+                            <td>deepseek-v4-flash (DeepSeek)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top: 40px; margin-bottom: 20px;">对话示例</h3>
+            <div class="example-box">
+                <span class="label">示例 1：分析单个文件</span>
+                <code>分析 @C:\Users\你的用户名\Documents\报告.pdf 的关键数据</code>
+            </div>
+            <div class="example-box">
+                <span class="label">示例 2：分析整个项目</span>
+                <code>分析 @C:\Users\你的用户名\Documents\test 项目</code>
+            </div>
+            <div class="example-box">
+                <span class="label">示例 3：跨文件检索</span>
+                <code>总结所有文档中的核心观点 @全部</code>
+            </div>
+
+            <p style="margin-top: 30px; padding: 20px; background: #f0f4ff; border-radius: 12px; border-left: 4px solid #667eea;">
+                <strong>💡 提示：</strong>追问时无需再次引用同一文件，系统会自动关联上下文。<br>
+                如需跳过特定文件或路径，请修改 <code>ignore_path.txt</code> 文件。<br>
+                如需限制 @文件夹 时处理的文件类型，请修改 <code>allowed_extensions.txt</code> 文件。
+            </p>
+        </section>
+
+        <!-- 文件类型配置 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">📋</span>
+                文件类型配置
+            </h2>
+            <p>系统通过 <code>allowed_extensions.txt</code> 配置文件控制 @文件夹 时支持处理的文件类型。</p>
+
+            <h3 style="margin-top: 25px; margin-bottom: 15px;">配置文件格式</h3>
+            <div class="code-block">
+                <code><span class="comment"># 每行一个扩展名，支持注释（#开头）</span>
+<span class="string">.txt</span>
+<span class="string">.md</span>
+<span class="string">.pdf</span>
+<span class="string">.docx</span>
+<span class="comment"># 添加新的扩展名</span>
+<span class="string">.zip</span></code>
+            </div>
+
+            <h3 style="margin-top: 25px; margin-bottom: 15px;">支持的文件类型</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <h3>文本类</h3>
+                    <p>.txt, .md, .markdown, .log, .rtf</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💻</div>
+                    <h3>代码类</h3>
+                    <p>.go, .py, .java, .js, .ts, .c, .cpp, .h, .rs 等</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚙️</div>
+                    <h3>配置类</h3>
+                    <p>.json, .xml, .yaml, .yml, .toml, .csv</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Office文档</h3>
+                    <p>.doc, .docx, .ppt, .pptx, .xls, .xlsx</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 25px; padding: 15px; background: #fff9e6; border-radius: 12px; border-left: 4px solid #f093fb;">
+                <strong>📌 注意：</strong>编辑配置文件后无需重启服务，下次 @文件夹 时自动生效。<br>
+                如配置文件不存在，系统将使用内置默认扩展名列表。
+            </p>
+        </section>
+
+        <!-- 可选配置 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">🔧</span>
+                可选配置（环境变量）
+            </h2>
+            <div class="config-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>环境变量</th>
+                            <th>默认值</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DEEPSEEK_API_KEY</td>
+                            <td>-</td>
+                            <td>DeepSeek API 密钥（必填）</td>
+                        </tr>
+                        <tr>
+                            <td>DEEPSEEK_BASE_URL</td>
+                            <td>https://api.deepseek.com</td>
+                            <td>API 地址</td>
+                        </tr>
+                        <tr>
+                            <td>MODEL</td>
+                            <td>deepseek-v4-flash</td>
+                            <td>使用模型</td>
+                        </tr>
+                        <tr>
+                            <td>PORT</td>
+                            <td>8880</td>
+                            <td>服务端口</td>
+                        </tr>
+                        <tr>
+                            <td>DATA_DIR</td>
+                            <td>./data</td>
+                            <td>数据存储目录</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 目录说明 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">📂</span>
+                目录结构说明
+            </h2>
+            <div class="code-block" style="background: #e7e9ec;">
+                <pre>
+<span class="comment">主程序目录</span>
+├── file-chat.exe              <span class="comment"># 主程序（Go 后端 + NextChat 前端）</span>
+├── 启动AI文件对话_Run_.bat     <span class="comment"># 启动脚本</span>
+├── dist/                       <span class="comment"># NextChat 前端静态文件</span>
+└── data/                       <span class="comment"># 自动生成的索引数据（运行后创建）</span>
+    ├── files.json              <span class="comment"># 全局文件注册表</span>
+    ├── files/                  <span class="comment"># 文件存储（基于 hash）</span>
+    ├── chats/                  <span class="comment"># 对话关联文件</span>
+    └── global/                 <span class="comment"># 全局大纲和摘要</span>
+                </pre>
+            </div>
+        </section>
+
+        <!-- 常见问题 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">❓</span>
+                常见问题
+            </h2>
+            <div class="qa-item">
+                <div class="question">浏览器打不开怎么办？</div>
+                <div class="answer">手动访问 http://localhost:8880</div>
+            </div>
+            <div class="qa-item">
+                <div class="question">提示 "markitdown not found"？</div>
+                <div class="answer">运行 <code>pip install markitdown</code> 安装依赖</div>
+            </div>
+            <div class="qa-item">
+                <div class="question">如何更换 API Key？</div>
+                <div class="answer">直接修改启动脚本中的 DEEPSEEK_API_KEY 变量即可</div>
+            </div>
+            <div class="qa-item">
+                <div class="question">支持哪些文件格式？</div>
+                <div class="answer">txt, md, go, py, java, json, doc, docx, pdf, xls, xlsx, ppt, pptx 等</div>
+            </div>
+            <div class="qa-item">
+                <div class="question">删除 data 目录会丢失对话记录吗？</div>
+                <div class="answer">不会，对话记录存储在浏览器本地，data 目录只保存文件索引</div>
+            </div>
+        </section>
+
+        <!-- 快捷操作 -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="icon">⚡</span>
+                快捷操作
+            </h2>
+            <div class="btn-group">
+                <a href="https://platform.deepseek.com/" target="_blank" class="btn">获取 API Key</a>
+                <a href="http://localhost:8880" target="_blank" class="btn">打开对话界面</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="logo">展映 File-Chat</div>
+        <p>基于 DeepSeek AI 驱动的智能文件对话系统</p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">© 2025 ZY-File-Chat. All rights reserved.</p>
+    </div>
+</body>
+</html>

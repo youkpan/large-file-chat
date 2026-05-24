@@ -1,0 +1,87 @@
+# ignore_path.txt — 文件夹遍历排除规则（类似 .gitignore 格式）
+# 每行一条规则，支持：目录名/、通配符后缀 *.ext、精确名称
+
+# === 版本控制 ===
+.git/
+.svn/
+.hg/
+
+# === 依赖目录 ===
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+env/
+.site-packages/
+
+# === 构建输出 ===
+dist/
+build/
+out/
+target/
+bin/
+obj/
+Release/
+Debug/
+.next/
+
+# === IDE 和编辑器 ===
+.idea/
+.vscode/
+.vs/
+*.swp
+*.swo
+
+# === 系统文件 ===
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# === 包和压缩文件 ===
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+*.jar
+*.war
+*.egg
+*.whl
+
+# === 二进制和大文件 ===
+*.exe
+*.dll
+*.so
+*.dylib
+*.pyc
+*.pyo
+*.class
+*.o
+*.a
+*.lib
+
+# === 图片和媒体（通常不需要文本分析） ===
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.ico
+*.svg
+*.mp3
+*.mp4
+*.wav
+*.avi
+*.mkv
+
+# === 字体文件 ===
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# === 数据文件 ===
+*.db
+*.sqlite
+*.sqlite3
